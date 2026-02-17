@@ -1,0 +1,19 @@
+project_id = "dsitmnwpzemyylewnocg"
+
+[functions.enhance-comment]
+verify_jwt = false
+
+[functions.generate-retrospective]
+verify_jwt = false
+
+[functions.predict-budget]
+verify_jwt = false
+
+[functions.generate-sow]
+verify_jwt = false
+
+[functions.analyze-sow-changes]
+verify_jwt = false
+
+[functions.auto-escalate-priorities]
+verify_jwt = false
