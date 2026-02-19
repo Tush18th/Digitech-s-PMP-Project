@@ -15,6 +15,8 @@ interface AuthResponse {
 
 interface AuthContextType {
   user: User | null;
+  profile: User | null;
+  roles: string[];
   isLoading: boolean;
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null }>;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
@@ -78,11 +80,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
-  const hasRole = (role: string) =>
-    user?.role === 'Super Admin' || user?.role === 'Admin' || user?.role === role;
+  const hasRole = (role: string) => {
+    const userRole = user?.role?.toLowerCase();
+    const searchRole = role.toLowerCase();
+    return userRole === 'super admin' || userRole === 'admin' || userRole === searchRole;
+  };
+
+  const roles = user?.role ? [user.role.toLowerCase()] : [];
+  const profile = user;
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, signUp, signIn, signOut, hasRole }}>
+    <AuthContext.Provider value={{ user, profile, roles, isLoading, signUp, signIn, signOut, hasRole }}>
       {children}
     </AuthContext.Provider>
   );
